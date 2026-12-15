@@ -1,0 +1,47 @@
+=== TWEET 1/7 (251 karakter) ===
+YTÜ Blockchain Haftalık Bülten · Sayı #00 (8–15 Aralık)
+
+Fed +25 bp artırdı, kuantum tartışmasıyla $30B BTC taşındı, OCC federal stablecoin lisansını açtı.
+
+Bu hafta zincirde ne oldu, haftaya hangi 3 merkez bankası ve unlock var?
+
+Kısa, verili özet 🧵👇
+
+=== TWEET 2/7 (229 karakter) ===
+1/ Regülasyon & Altyapı:
+• OCC, GENIUS Act altında federal stablecoin lisans penceresini açtı — regüle dolar token yarışı resmen başlıyor.
+• Kraken, BTC teminatlı on-chain USDC kredisi başlattı; borsa–DeFi sınırı daha da inceldi.
+
+=== TWEET 3/7 (248 karakter) ===
+2/ Güvenlik & Protokoller:
+• Kuantuma hassas adreslerden 1 haftada $30B BTC taşındı.
+• Vitalik Buterin, Ethereum için 160-bit güvenlik hedefini önerdi.
+• CertiK: 2026 kripto hack kayıpları $9,6B ile rekor kırdı; Tether yıl boyu $7,2B USDT dondurdu.
+
+=== TWEET 4/7 (210 karakter) ===
+3/ Piyasa & Trade Nabzı (15 Ara):
+• BTC $44.819 (-%6,4) · ETH $1.371 (-%5,2) · SOL $55,46 (-%6,9)
+• DeFi TVL $56,96B · Stablecoin arzı $282,7B
+• Fed'in 12-0 +25 bp artışı sonrası Korku Endeksi 5–6/100 bandında.
+
+=== TWEET 5/7 (255 karakter) ===
+4/ Kurumsal SEC 8-K Akışı:
+• Strategy ($MSTR) $364,9M hisse satıp ortalama $47.590'dan 500 BTC daha aldı (toplam 853.500 BTC) ve $307,2M STRC geri alımı yaptı.
+• Bitmine 7.578 ETH ekledi.
+• BTC ETF'leri $571M haftalık giriş sonrası pazartesi çıkışa döndü.
+
+=== TWEET 6/7 (253 karakter) ===
+5/ Haftaya Takvim (15–22 Ara):
+• 15 Ara: ABD ÜFE + ARB (~$9,1M) & STRK unlock
+• 16 Ara: ABD Perakende Satışlar & PMI
+• 17 Ara: ECB & BoE faiz kararları + ZK unlock
+• 18 Ara: BoJ faiz kararı (likidite için kritik)
+• 20 Ara: LayerZero ZRO (~$14,5M) unlock
+
+=== TWEET 7/7 (214 karakter) ===
+Yatırım tavsiyesi değildir; yalnızca doğrulanmış veri ve haber özetidir.
+
+Her Pazar yeni sayı burada ve WhatsApp duyuru kanalında.
+
+Kaydet, kaçırdığın başlık varsa yorumda bırak 👇
+@BlockchainYtu · ytublockchain.com

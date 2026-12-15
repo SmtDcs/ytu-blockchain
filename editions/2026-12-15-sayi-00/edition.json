@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "issue": "00",
+    "status": "DEMO",
+    "date_range": "8 – 15 Aralık 2026",
+    "next_week_range": "15 – 22 Aralık 2026",
+    "publish_day": "Pazar Bülteni (Pilot)",
+    "tagline": "Blockchain, On-Chain & Piyasa Özeti",
+    "x_handle": "@BlockchainYtu",
+    "ig_handle": "@ytu_blockchain",
+    "website": "ytublockchain.com",
+    "cover_headline": "Fed Faiz Artırdı,\nKuantum Paniği\n$30B Taşıttı.",
+    "cover_sub": "OCC stablecoin lisans penceresi, Vitalik'in 160-bit önerisi, $9,6B hack rekoru ve haftanın 3 kritik merkez bankası kararı.",
+    "cover_focus_title": "ECB · BoE · BoJ",
+    "cover_focus_sub": "+ ARB, ZK, ZRO Unlock",
+    "cover_bullets": [
+      {
+        "title": "Kuantum paniği: $30B BTC taşındı",
+        "sub": "Fed 12-0 oyla +25 bp artırdı; Vitalik 160-bit güvenlik hedefini önerdi."
+      },
+      {
+        "title": "OCC stablecoin lisans penceresini açtı",
+        "sub": "Kraken BTC teminatlı on-chain USDC kredisi başlattı; 2026 hack kaybı $9,6B."
+      },
+      {
+        "title": "Haftaya üç merkez bankası: ECB, BoE ve BoJ",
+        "sub": "15–20 Aralık'ta ARB, STRK, ZK ve ZRO kilit açılımları da takvimde."
+      }
+    ]
+  },
+  "blockchain_news": [
+    {
+      "tag": "REGÜLASYON",
+      "headline": "OCC, GENIUS Act Stablecoin Lisans Penceresini Açtı",
+      "summary": "ABD bankacılık düzenleyicisi OCC, yeni federal çerçeve altında stablecoin ihraççıları için resmi lisans başvurularını başlattı. Regüle dolar token'larında rekabet hızlanıyor.",
+      "source": "The Block · Cointelegraph"
+    },
+    {
+      "tag": "GÜVENLİK · PROTOKOLLER",
+      "headline": "Kuantum Paniği: $30B BTC Taşındı, Vitalik 160-Bit Önerdi",
+      "summary": "Kuantuma hassas eski adreslerden 1 haftada $30B değerinde BTC taşındı. Vitalik Buterin ise Ethereum'u AI ve kuantum tehditlerine karşı dayanıklı kılmak için 160-bit güvenlik hedefini gündeme getirdi.",
+      "source": "The Block · Cointelegraph · @WalterBloomberg"
+    },
+    {
+      "tag": "DEFI · ALTYAPI",
+      "headline": "Kraken, BTC Teminatlı On-Chain USDC Kredisi Başlattı",
+      "summary": "Borsa ile DeFi arasındaki sınır bir kez daha eridi: kullanıcılar Bitcoin teminatıyla doğrudan zincir üstü USDC borçlanabiliyor.",
+      "source": "The Block"
+    },
+    {
+      "tag": "ON-CHAIN · RİSK",
+      "headline": "2026 Hack Rekoru ($9,6B) & Tether'den $7,2B Dondurma",
+      "summary": "CertiK verisine göre 2026'da kripto hack kayıpları $9,6B'a çıktı; Solana protokolü Hylo $9,86M'lık exploit sonrası %10 iade ödülü açtı. Tether ise yıl içinde 3.800+ cüzdanı dondurarak $7,2B USDT'ye ulaştı.",
+      "source": "Cointelegraph · The Block"
+    }
+  ],
+  "market_pulse": {
+    "as_of": "15 Aralık 2026 · CoinGecko & DeFiLlama",
+    "tickers": [
+      {
+        "symbol": "BTC",
+        "price": "$44.819",
+        "delta": "7g -6,4%",
+        "delta_24h": "-4,2%",
+        "direction": "down"
+      },
+      {
+        "symbol": "ETH",
+        "price": "$1.371",
+        "delta": "7g -5,2%",
+        "delta_24h": "-6,0%",
+        "direction": "down"
+      },
+      {
+        "symbol": "SOL",
+        "price": "$55,46",
+        "delta": "7g -6,9%",
+        "delta_24h": "-3,0%",
+        "direction": "down"
+      }
+    ],
+    "stats_bar": [
+      { "label": "TOPLAM PİYASA", "value": "$1,68T" },
+      { "label": "BTC DOMİNANS", "value": "%53,6" },
+      { "label": "DEFI TVL", "value": "$56,96B" },
+      { "label": "STABLECOIN ARZI", "value": "$282,7B" }
+    ],
+    "onchain_line": "Toplam piyasa $1,68T (BTC dom. %53,6) · DeFi TVL $56,96B (ETH $30,5B, SOL $3,9B, Base $3,7B) · Stablecoin arzı $282,7B (USDT $172,3B, USDC $69,6B).",
+    "notes": [
+      {
+        "headline": "Fed 12-0 Oyla +25 bp Artırdı (%4,00–4,25)",
+        "summary": "9 Aralık'taki şahin karar ve %3,7 gelen ABD yıllık TÜFE'si sonrası Ocak'ta yeni artış beklentisi yükseldi; Korku Endeksi 5–6/100 (Aşırı Korku) bandına geriledi."
+      },
+      {
+        "headline": "Kurumsal SEC 8-K Akışı & ETF Baskısı",
+        "summary": "Spot BTC ETF'leri geçen hafta $571M girişle 7 haftalık seriyi kırsa da 14 Aralık'ta çıkışa döndü. Strategy ($MSTR) 500 BTC daha alıp 853.500 BTC'ye çıkarken $307,2M STRC geri alımı yaptı; Bitmine 7.578 ETH ekledi."
+      }
+    ]
+  },
+  "next_week": [
+    {
+      "date": "15 ARA · SAL",
+      "tag": "MAKRO + UNLOCK",
+      "title": "ABD Kasım ÜFE + ARB & STRK Kilit Açılımı",
+      "detail": "Çekirdek PCE'yi besleyen ÜFE verisi; Arbitrum (~$9,1M) ve Starknet ekip/katkıcı kilit açılımları."
+    },
+    {
+      "date": "16 ARA · ÇAR",
+      "tag": "MAKRO",
+      "title": "ABD Perakende Satışlar & Öncü PMI'lar",
+      "detail": "İngiltere TÜFE ve ABD/Avrupa öncü imalat-hizmet PMI verileri risk iştahını test edecek."
+    },
+    {
+      "date": "17 ARA · PER",
+      "tag": "MAKRO + UNLOCK",
+      "title": "ECB & BoE Faiz Kararları + ZKsync Unlock",
+      "detail": "Avrupa ve İngiltere merkez bankaları sahnede; ZKsync (ZK) tarafında ~173,4M token yatırımcı açılımı."
+    },
+    {
+      "date": "18 ARA · CUM",
+      "tag": "KRİTİK MAKRO",
+      "title": "Japonya Merkez Bankası (BoJ) Faiz Kararı",
+      "detail": "Küresel yen carry trade ve kripto likiditesi için haftanın en kritik makro başlığı."
+    },
+    {
+      "date": "20 ARA · PAZ",
+      "tag": "UNLOCK",
+      "title": "LayerZero (ZRO) & Lista DAO Kilit Açılımı",
+      "detail": "ZRO tarafında ~12,7M token (~$14,5M) stratejik ortak ve yatırımcı dilimi açılıyor."
+    }
+  ],
+  "x_thread": [
+    "YTÜ Blockchain Haftalık Bülten · Sayı #00 (8–15 Aralık)\n\nFed +25 bp artırdı, kuantum tartışmasıyla $30B BTC taşındı, OCC federal stablecoin lisansını açtı.\n\nBu hafta zincirde ne oldu, haftaya hangi 3 merkez bankası ve unlock var?\n\nKısa, verili özet 🧵👇",
+    "1/ Regülasyon & Altyapı:\n• OCC, GENIUS Act altında federal stablecoin lisans penceresini açtı — regüle dolar token yarışı resmen başlıyor.\n• Kraken, BTC teminatlı on-chain USDC kredisi başlattı; borsa–DeFi sınırı daha da inceldi.",
+    "2/ Güvenlik & Protokoller:\n• Kuantuma hassas adreslerden 1 haftada $30B BTC taşındı.\n• Vitalik Buterin, Ethereum için 160-bit güvenlik hedefini önerdi.\n• CertiK: 2026 kripto hack kayıpları $9,6B ile rekor kırdı; Tether yıl boyu $7,2B USDT dondurdu.",
+    "3/ Piyasa & Trade Nabzı (15 Ara):\n• BTC $44.819 (-%6,4) · ETH $1.371 (-%5,2) · SOL $55,46 (-%6,9)\n• DeFi TVL $56,96B · Stablecoin arzı $282,7B\n• Fed'in 12-0 +25 bp artışı sonrası Korku Endeksi 5–6/100 bandında.",
+    "4/ Kurumsal SEC 8-K Akışı:\n• Strategy ($MSTR) $364,9M hisse satıp ortalama $47.590'dan 500 BTC daha aldı (toplam 853.500 BTC) ve $307,2M STRC geri alımı yaptı.\n• Bitmine 7.578 ETH ekledi.\n• BTC ETF'leri $571M haftalık giriş sonrası pazartesi çıkışa döndü.",
+    "5/ Haftaya Takvim (15–22 Ara):\n• 15 Ara: ABD ÜFE + ARB (~$9,1M) & STRK unlock\n• 16 Ara: ABD Perakende Satışlar & PMI\n• 17 Ara: ECB & BoE faiz kararları + ZK unlock\n• 18 Ara: BoJ faiz kararı (likidite için kritik)\n• 20 Ara: LayerZero ZRO (~$14,5M) unlock",
+    "Yatırım tavsiyesi değildir; yalnızca doğrulanmış veri ve haber özetidir.\n\nHer Pazar yeni sayı burada ve WhatsApp duyuru kanalında.\n\nKaydet, kaçırdığın başlık varsa yorumda bırak 👇\n@BlockchainYtu · ytublockchain.com"
+  ]
+}

@@ -1,0 +1,25 @@
+*YTÜ BLOCKCHAIN · HAFTALIK BÜLTEN | SAYI #00*
+_8 – 15 Aralık 2026 · Blockchain, On-Chain & Piyasa Özeti_
+
+⛓️ *BU HAFTA BLOCKCHAIN & EKOSİSTEM*
+• *OCC, GENIUS Act Stablecoin Lisans Penceresini Açtı:* ABD bankacılık düzenleyicisi OCC, yeni federal çerçeve altında stablecoin ihraççıları için resmi lisans başvurularını başlattı. Regüle dolar token'larında rekabet hızlanıyor. _(The Block · Cointelegraph)_
+• *Kuantum Paniği: $30B BTC Taşındı, Vitalik 160-Bit Önerdi:* Kuantuma hassas eski adreslerden 1 haftada $30B değerinde BTC taşındı. Vitalik Buterin ise Ethereum'u AI ve kuantum tehditlerine karşı dayanıklı kılmak için 160-bit güvenlik hedefini gündeme getirdi. _(The Block · Cointelegraph · @WalterBloomberg)_
+• *Kraken, BTC Teminatlı On-Chain USDC Kredisi Başlattı:* Borsa ile DeFi arasındaki sınır bir kez daha eridi: kullanıcılar Bitcoin teminatıyla doğrudan zincir üstü USDC borçlanabiliyor. _(The Block)_
+• *2026 Hack Rekoru ($9,6B) & Tether'den $7,2B Dondurma:* CertiK verisine göre 2026'da kripto hack kayıpları $9,6B'a çıktı; Solana protokolü Hylo $9,86M'lık exploit sonrası %10 iade ödülü açtı. Tether ise yıl içinde 3.800+ cüzdanı dondurarak $7,2B USDT'ye ulaştı. _(Cointelegraph · The Block)_
+
+📊 *PİYASA & TRADE NABZI*
+• *Anlık tablo:* BTC $44.819 (7g -6,4%) | ETH $1.371 (7g -5,2%) | SOL $55,46 (7g -6,9%)
+• *Zincir & likidite:* Toplam piyasa $1,68T (BTC dom. %53,6) · DeFi TVL $56,96B (ETH $30,5B, SOL $3,9B, Base $3,7B) · Stablecoin arzı $282,7B (USDT $172,3B, USDC $69,6B).
+• *Fed 12-0 Oyla +25 bp Artırdı (%4,00–4,25):* 9 Aralık'taki şahin karar ve %3,7 gelen ABD yıllık TÜFE'si sonrası Ocak'ta yeni artış beklentisi yükseldi; Korku Endeksi 5–6/100 (Aşırı Korku) bandına geriledi.
+• *Kurumsal SEC 8-K Akışı & ETF Baskısı:* Spot BTC ETF'leri geçen hafta $571M girişle 7 haftalık seriyi kırsa da 14 Aralık'ta çıkışa döndü. Strategy ($MSTR) 500 BTC daha alıp 853.500 BTC'ye çıkarken $307,2M STRC geri alımı yaptı; Bitmine 7.578 ETH ekledi.
+
+📅 *HAFTAYA TAKVİMDE NELER VAR? (15 – 22 Aralık 2026)*
+• *15 ARA · SAL [MAKRO + UNLOCK]:* ABD Kasım ÜFE + ARB & STRK Kilit Açılımı — Çekirdek PCE'yi besleyen ÜFE verisi; Arbitrum (~$9,1M) ve Starknet ekip/katkıcı kilit açılımları.
+• *16 ARA · ÇAR [MAKRO]:* ABD Perakende Satışlar & Öncü PMI'lar — İngiltere TÜFE ve ABD/Avrupa öncü imalat-hizmet PMI verileri risk iştahını test edecek.
+• *17 ARA · PER [MAKRO + UNLOCK]:* ECB & BoE Faiz Kararları + ZKsync Unlock — Avrupa ve İngiltere merkez bankaları sahnede; ZKsync (ZK) tarafında ~173,4M token yatırımcı açılımı.
+• *18 ARA · CUM [KRİTİK MAKRO]:* Japonya Merkez Bankası (BoJ) Faiz Kararı — Küresel yen carry trade ve kripto likiditesi için haftanın en kritik makro başlığı.
+• *20 ARA · PAZ [UNLOCK]:* LayerZero (ZRO) & Lista DAO Kilit Açılımı — ZRO tarafında ~12,7M token (~$14,5M) stratejik ortak ve yatırımcı dilimi açılıyor.
+
+—
+_Yatırım tavsiyesi değildir; yalnızca veri ve haber özetidir._
+Her Pazar yeni sayı · X: @BlockchainYtu · IG: @ytu_blockchain

@@ -1,0 +1,801 @@
+/* =============================================================================
+   YTÜ BLOCKCHAIN — DECK TASARIM SİSTEMİ
+   -----------------------------------------------------------------------------
+   Bu dosya kaynak. Fontlar {{FONT_VHS}} / {{FONT_CLASH}} yer tutucularıyla
+   duruyor; `tools/build-brand-css.py` bunları base64'e çevirip kendi kendine
+   yeten `brand.css`'i üretir. Üretilen dosya her deck'in <style> bloğuna
+   olduğu gibi gömülür — deck'ler tek dosya, ağa bağımsız kalır.
+
+   Sistem tek bir görsel dünyaya bağlı: koyu zemin, film grain, 1-bit dither
+   görseller, köşeli etiketler. Açık tema yok — bu bir sunum yüzeyi, izleyicinin
+   tema tercihine göre değişmemeli.
+   ========================================================================== */
+
+/* === FONTLAR ============================================================== */
+
+/* EAS VHS — marka display fontu. Türkçe Ğ İ Ş ğ ş glifleri ve tabular
+   rakamlar `tools/patch-eas-vhs.py` ile sonradan eklendi; orijinal dosyada
+   bu harfler yoktu ve "BAŞLANGIÇ" gibi başlıklar bozuluyordu. */
+@font-face {
+  font-family: 'EAS VHS TR';
+  src: url(data:font/woff2;base64,{{FONT_VHS}}) format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+
+/* Clash Grotesk — gövde fontu, değişken ağırlık 200–700. */
+@font-face {
+  font-family: 'Clash Grotesk';
+  src: url(data:font/woff2;base64,{{FONT_CLASH}}) format('woff2-variations');
+  font-weight: 200 700;
+  font-display: block;
+}
+
+/* === TOKENLAR ============================================================= */
+
+:root {
+  /* --- Yüzeyler ---------------------------------------------------------
+     Üç yüzey, üç iş. Karıştırılmaz: bir slayt ya void ya signal ya deep.  */
+  --void: #0a0a0c;      /* ana yüzey — içerik slaytları */
+  --signal: #0e6cff;    /* marka mavisi — bölüm ayracı, istatistik, kapanış */
+  --deep: #000560;      /* marka laciverti — logo kilidi, ikincil blok */
+
+  /* --- Mürekkep ---------------------------------------------------------
+     Tek mürekkep rengi var: beyaz. Hiyerarşi saydamlıkla kurulur, gri
+     tonlarıyla değil — böylece üç yüzeyde de aynı kademeler çalışır.      */
+  --ink: #ffffff;
+  --ink-dim: rgba(255, 255, 255, 0.58);
+  --ink-faint: rgba(255, 255, 255, 0.34);
+  --rule: rgba(255, 255, 255, 0.18);
+  --rule-soft: rgba(255, 255, 255, 0.09);
+
+  /* Signal yüzeyi üzerinde mürekkep beyaz kalır ama kademeler değişir;
+     mavi zemin siyahtan açık olduğu için aynı opaklıklar sönük okunur.    */
+  --on-signal-dim: rgba(255, 255, 255, 0.76);
+  --on-signal-rule: rgba(255, 255, 255, 0.38);
+
+  /* --- Izgara -----------------------------------------------------------
+     Logo 12.494 birimlik bir modül üzerine çizilmiş (tüm koordinatlar bu
+     sayının katı). 1920×1080 sahnede bu modülün karşılığı 24px; sistemin
+     her ölçüsü bunun katı ya da üçte biri.                                */
+  --b: 24px;            /* blok — logonun modülü */
+  --u: 8px;             /* alt birim, b/3 */
+  --margin: 96px;       /* 4b — sahne kenar boşluğu */
+  --gutter: 24px;       /* b */
+  --col: 12;            /* sütun sayısı */
+
+  /* --- Tip ölçeği -------------------------------------------------------
+     1920×1080 sahne için sabit px. Sahne tek transform ile ölçeklendiği
+     için responsive birim kullanılmaz.                                    */
+  --t-hero: 176px;
+  --t-title: 128px;
+  --t-chapter: 104px;
+  --t-headline: 68px;
+  --t-subhead: 42px;
+  --t-lead: 34px;
+  --t-body: 26px;
+  --t-small: 20px;
+  --t-chrome: 18px;
+
+  --font-display: 'EAS VHS TR', 'Courier New', monospace;
+  --font-body: 'Clash Grotesk', 'Helvetica Neue', Arial, sans-serif;
+
+  /* --- viewport-base.css köprüsü ----------------------------------------
+     viewport-base.css bu iki değişkeni okur ve tanımlı değillerse beyaza
+     (#fff) düşer: `background: var(--slide-bg, #fff)`. Marka değerlerini
+     burada tanımlamak, iki dosyanın yapıştırma sırası ne olursa olsun
+     zeminin beyaz kalmamasını garantiler.
+     --stage-bg letterbox alanı, --slide-bg slayt zeminidir.              */
+  --stage-bg: #0a0a0c;
+  --slide-bg: #0a0a0c;
+}
+
+/* === SAHNE ================================================================
+   Her slayt 1920×1080 sabit sahne. Ölçekleme tek transform ile yapılır;
+   içerik hiçbir zaman yeniden akmaz. Telefonda da 16:9 korunur.
+
+   `.stage` KONUMLANDIRMA YAPMAZ. Gerçek deck'te aynı elemanda
+   `viewport-base.css`'in `.slide` sınıfı da bulunur
+   (`<section class="slide stage">`) ve o zaten `position:absolute; inset:0`
+   veriyor. Buraya bir `position` yazılırsa iki kural aynı özgüllükte
+   çakışır, kazananı yapıştırma sırası belirler ve slaytlar ya üst üste
+   yığılır ya da beyaz kalır. Galeride konumlandırmayı sayfa kabuğu yapar. */
+
+.stage {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+.stage--signal { background: var(--signal); }
+.stage--deep { background: var(--deep); }
+
+/* Signal yüzeyinde ikincil kademeleri yükselt. */
+.stage--signal {
+  --ink-dim: var(--on-signal-dim);
+  --rule: var(--on-signal-rule);
+  --rule-soft: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Film grain ------------------------------------------------------------
+   Marka görsellerindeki dokunun kaynağı. feTurbulence tek seferde üretilir,
+   dosya boyutu sıfıra yakın.
+
+   Harman modu bilerek `normal`: `overlay` koyu zeminde sonucu
+   2 × taban × karışım olarak hesaplar ve #0A0A0C'de taban ~0.04 olduğu için
+   tanecik matematiksel olarak yok olur. Doygunluğu sıfırlanmış gürültüyü
+   düşük opaklıkta doğrudan üstüne koymak hem void hem signal yüzeyinde
+   aynı dokuyu verir.                                                      */
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Mavi yüzey daha açık olduğu için aynı opaklık orada daha görünür;
+   dengelemek üzere hafifçe kısılıyor. */
+.stage--signal::after { opacity: 0.07; }
+
+/* === TİPOGRAFİ ============================================================
+   Display her zaman büyük harf. EAS VHS küçük harfleri var ama marka dili
+   büyük harf üzerine kurulu; küçük harf yalnızca gövdede kullanılır.      */
+
+.d-hero,
+.d-title,
+.d-chapter,
+.d-headline,
+.d-subhead {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* Satır yüksekliklerinin alt sınırını Türkçe belirliyor, estetik değil.
+   EAS VHS'in dikey sınırları (em):
+     büyük harf tepesi  0.823
+     İ noktası / Ğ breve tepesi  1.000
+     Ş / Ç sedilla dibi         -0.235
+   Değerler ölçülerek bulundu, hesapla değil. Teorik en kötü durum (bir
+   satırdaki sedilla, tam altındaki aksanın üstüne denk gelirse) 1.235
+   isterdi; ama gerçek Türkçe metinde sedilla ile aksan aynı x konumuna
+   nadiren denk gelir. "BAŞLANGIÇ / GÜVENLİĞİ" gibi en yoğun yığınlar
+   1.06'da çakışıyor, 1.10'da temizleniyor. Aşağıdakiler bunun biraz
+   üstünde — display için hâlâ sıkı, ama güvenli.
+
+   Not: Ğ breve'i başlangıçta 1.118 em'e çıkıyordu ve bu sınırı çok daha
+   yukarı itiyordu; breve fontun kendi aksan bandına sıkıştırıldığı için
+   (tools/patch-eas-vhs.py) burada sıkı kalabiliyoruz.
+
+   Kenar durum: bir satır Ç/Ş ile bitip alttaki satırda tam o hizada Ğ/İ/Ü
+   varsa yine değebilir. Çözüm satır yüksekliğini açmak değil, satırı
+   yeniden bölmektir. */
+.d-hero { font-size: var(--t-hero); line-height: 1.1; }
+.d-title { font-size: var(--t-title); line-height: 1.1; }
+.d-chapter { font-size: var(--t-chapter); line-height: 1.12; }
+.d-headline { font-size: var(--t-headline); line-height: 1.14; }
+.d-subhead { font-size: var(--t-subhead); line-height: 1.18; }
+
+.lead { font-size: var(--t-lead); line-height: 1.35; max-width: 24ch; }
+.body { font-size: var(--t-body); line-height: 1.5; max-width: 34ch; }
+.small { font-size: var(--t-small); line-height: 1.45; color: var(--ink-dim); }
+
+/* Chrome — sayfa numarası, etiket, üst bilgi. Display fontu küçük boyda,
+   geniş harf aralığıyla. Sistemin "terminal" sesi buradan gelir.         */
+.chrome {
+  font-family: var(--font-display);
+  font-size: var(--t-chrome);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+
+/* === SLAYT CHROME'U =======================================================
+   Her slaytta aynı dört öğe aynı yerde. Deck'in kimliğini tutan iskelet
+   bu; bir slaytta eksikse deck dağılmış görünür.                          */
+
+.mark {
+  position: absolute;
+  top: var(--margin);
+  left: var(--margin);
+  width: 56px;
+  height: 56px;
+  z-index: 30;
+}
+.mark svg,
+.mark img { width: 100%; height: 100%; display: block; }
+
+.meta {
+  position: absolute;
+  top: calc(var(--margin) + 20px);
+  right: var(--margin);
+  z-index: 30;
+  color: var(--ink-dim);
+}
+
+.page {
+  position: absolute;
+  bottom: calc(var(--margin) - 12px);
+  right: var(--margin);
+  z-index: 30;
+  font-variant-numeric: tabular-nums;
+}
+.page b { font-weight: 400; color: var(--ink); }
+.page span { color: var(--ink-faint); }
+
+/* --- İlerleme çubuğu -------------------------------------------------------
+   Segmentli: her slayt bir blok. Sürekli bir çubuk yerine bloklar, çünkü
+   logonun dili blok — ve izleyici kaç slayt kaldığını sayabiliyor.        */
+.prog {
+  position: absolute;
+  left: var(--margin);
+  bottom: var(--margin);
+  display: flex;
+  gap: 4px;
+  z-index: 30;
+}
+.prog i {
+  display: block;
+  width: 20px;
+  height: 6px;
+  background: var(--rule);
+}
+.prog i.on { background: var(--ink); }
+.prog i.now { background: var(--signal); width: 44px; }
+.stage--signal .prog i.now { background: var(--ink); }
+.stage--signal .prog i.on { background: var(--on-signal-dim); }
+
+/* === İÇERİK ALANI ========================================================= */
+
+.body-area {
+  position: absolute;
+  inset: calc(var(--margin) + 96px) var(--margin) calc(var(--margin) + 48px);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--b) * 2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--col), 1fr);
+  gap: var(--gutter);
+}
+
+/* === ETİKET ===============================================================
+   Marka kitindeki `web1` `web2` `web3` kutuları. Sistemin en çok tekrar
+   eden küçük parçası: bölüm adı, kategori, tarih, konuşmacı rolü.        */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 6px;
+  border: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-chrome);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: var(--ink);
+}
+.tag--signal { background: var(--signal); border-color: var(--signal); }
+.tag--solid { background: var(--ink); color: var(--void); }
+.tag--quiet { border-color: var(--rule); color: var(--ink-dim); }
+.stage--signal .tag--solid { color: var(--signal); }
+
+/* === VURGU BANDI ==========================================================
+   Kapak görselindeki "Başvuru Formu" muamelesi: metnin arkasında dolu mavi
+   blok. Slaytta tek bir satıra uygulanır — ikiden fazlası gürültü olur.  */
+
+.hl {
+  background: var(--signal);
+  color: var(--ink);
+  padding: 0 14px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.stage--signal .hl { background: var(--ink); color: var(--signal); }
+
+/* === BLOK AYRACI ==========================================================
+   Düz çizgi yerine merdiven basamaklı ayraç — logonun harf yapısındaki
+   basamak mantığının devamı.                                             */
+
+.rule-block {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 48px;
+}
+.rule-block i {
+  display: block;
+  width: 32px;
+  background: var(--signal);
+}
+.rule-block i:nth-child(1) { height: 12px; }
+.rule-block i:nth-child(2) { height: 24px; }
+.rule-block i:nth-child(3) { height: 48px; }
+.rule-block i:nth-child(4) { height: 24px; }
+.rule-block i:nth-child(5) { height: 12px; }
+.stage--signal .rule-block i { background: var(--ink); }
+
+/* === TABLO ================================================================
+   Kutu yok, dikey çizgi yok. Yalnız başlık altı kalın kural ve satır
+   arası ince kural — veri okunur, çerçeve görünmez.                      */
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+}
+.tbl th {
+  font-family: var(--font-display);
+  font-size: var(--t-chrome);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 400;
+  text-align: left;
+  color: var(--ink-dim);
+  padding: 0 20px 14px 0;
+  border-bottom: 2px solid var(--ink);
+}
+.tbl td {
+  padding: 18px 20px 18px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: baseline;
+}
+.tbl td:last-child,
+.tbl th:last-child { padding-right: 0; }
+.tbl .num { text-align: right; font-family: var(--font-display); }
+.tbl tr.hi td { color: var(--signal); }
+.stage--signal .tbl tr.hi td { color: var(--ink); font-weight: 600; }
+
+/* === İSTATİSTİK =========================================================== */
+
+.stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 120px;
+  line-height: 0.86;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.stat span {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: var(--t-chrome);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-dim);
+}
+
+/* === KOD BLOĞU ============================================================
+   Eğitim deck'lerinin belkemiği. Renklendirme üç tona indirgendi: anahtar
+   kelime mavi, yorum sönük, geri kalan beyaz. Daha fazlası bu palette
+   gürültü yapar.                                                          */
+
+.code {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.6;
+  background: rgba(255, 255, 255, 0.045);
+  border-left: 4px solid var(--signal);
+  padding: 28px 32px;
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: 2;
+}
+.code .k { color: var(--signal); }
+.code .c { color: var(--ink-faint); }
+.code .s { color: var(--ink-dim); }
+.code .hi {
+  display: block;
+  margin: 0 -32px;
+  padding: 0 32px;
+  background: rgba(14, 108, 255, 0.22);
+}
+.stage--signal .code { border-left-color: var(--ink); background: rgba(0, 0, 0, 0.16); }
+.stage--signal .code .k { color: var(--ink); font-weight: 600; }
+
+/* === TERİM KUTUSU ========================================================= */
+
+.term {
+  border-left: 4px solid var(--ink);
+  padding-left: 24px;
+}
+.term dt {
+  font-family: var(--font-display);
+  font-size: var(--t-subhead);
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.term dd { margin: 0; color: var(--ink-dim); font-size: var(--t-small); }
+
+/* Vurgulanan terim. Sistemin diğer bileşenlerindeki `.on` / `.hi` grameriyle
+   aynı: bir listede tek bir öğe öne çıkarılır, ötekiler sönük kalmaz. */
+.term.on { border-left-color: var(--signal); }
+.term.on dt { color: var(--signal); }
+.stage--signal .term.on { border-left-color: var(--ink); }
+.stage--signal .term.on dt { color: var(--ink); }
+
+/* === NOT / UYARI ==========================================================
+   Üç durum, tek yapı. Renk yerine kenar kalınlığı ve etiket ayırır —
+   palette kırmızı/yeşil yok, olsaydı marka dilini bozardı.               */
+
+.note {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: start;
+  padding: 24px 28px;
+  background: rgba(255, 255, 255, 0.045);
+  border-left: 4px solid var(--rule);
+  font-size: var(--t-small);
+}
+.note--info { border-left-color: var(--signal); }
+.note--warn { border-left-color: var(--ink); }
+.note--danger { border-left-color: var(--signal); background: rgba(14, 108, 255, 0.14); }
+.note .tag { align-self: start; }
+
+/* === ADIM AKIŞI ===========================================================
+   Numaralandırma yalnızca gerçekten sıralı içerikte kullanılır (kurulum
+   adımları, işlem akışı). Sıralı olmayan liste için `.grid` yeterli.     */
+
+.steps { display: flex; gap: var(--gutter); counter-reset: s; }
+.steps > li {
+  flex: 1;
+  list-style: none;
+  counter-increment: s;
+  border-top: 2px solid var(--ink);
+  padding-top: 20px;
+}
+.steps > li::before {
+  content: counter(s, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 0.9;
+  color: var(--signal);
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.steps h4 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+  font-weight: 400;
+}
+.steps p { margin: 0; font-size: var(--t-small); color: var(--ink-dim); }
+.stage--signal .steps > li::before { color: var(--ink); }
+
+/* === KARŞILAŞTIRMA ======================================================== */
+
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.compare > div { padding: 32px 40px; }
+.compare > div:first-child { border-right: 2px solid var(--rule); padding-left: 0; }
+.compare h4 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  text-transform: uppercase;
+  font-weight: 400;
+  margin: 0 0 20px;
+}
+.compare ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.compare li {
+  font-size: var(--t-small);
+  color: var(--ink-dim);
+  padding-left: 28px;
+  position: relative;
+}
+.compare li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 12px;
+  height: 12px;
+  background: var(--signal);
+}
+.stage--signal .compare li::before { background: var(--ink); }
+
+/* === KONUŞMACI KARTI ====================================================== */
+
+.speaker { display: grid; gap: 20px; }
+.speaker figure {
+  margin: 0;
+  aspect-ratio: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--rule);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.speaker img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.speaker h4 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  text-transform: uppercase;
+  font-weight: 400;
+  margin: 0;
+}
+.speaker p { margin: 6px 0 0; font-size: var(--t-small); color: var(--ink-dim); }
+
+/* === AJANDA =============================================================== */
+
+.agenda { display: grid; gap: 0; }
+.agenda li {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 160px 1fr auto;
+  gap: var(--gutter);
+  align-items: baseline;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.agenda li:first-child { border-top: 2px solid var(--ink); }
+.agenda time {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+  color: var(--signal);
+}
+.agenda strong { font-size: var(--t-body); font-weight: 500; }
+.agenda span { font-size: var(--t-small); color: var(--ink-dim); }
+.stage--signal .agenda time { color: var(--ink); }
+
+/* === SPONSOR IZGARASI =====================================================
+   Kademe boyutla belirtilir, etiketle değil. Ana sponsor iki hücre kaplar. */
+
+.sponsors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.sponsors div {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  font-family: var(--font-display);
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+}
+.sponsors div.lead { grid-column: span 2; grid-row: span 2; font-size: 40px; color: var(--ink); }
+
+/* === ETİKET IZGARASI ======================================================
+   Ekosistem, araç, teknoloji listeleri. Sponsor ızgarasından farkı: kademe
+   yoktur, hepsi eşit ağırlıktadır. Uzun listeleri metin paragrafına çevirmek
+   yerine taranabilir tutar.                                               */
+
+.chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+.chips--3 { grid-template-columns: repeat(3, 1fr); }
+.chips--4 { grid-template-columns: repeat(4, 1fr); }
+.chips div {
+  padding: 20px 22px;
+  background: rgba(255, 255, 255, 0.05);
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--ink);
+}
+.stage--signal .chips div { background: rgba(0, 0, 0, 0.14); }
+
+/* === BAR GRAFİK ===========================================================
+   Barlar blok ızgarasına oturur; yükseklik 24px'in katı olacak şekilde
+   yuvarlanır. Böylece grafik de logonun modülünü tekrarlar.              */
+
+.bars { display: flex; align-items: flex-end; gap: var(--gutter); height: 380px; }
+.bars > div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
+.bars b {
+  display: block;
+  background: var(--signal);
+  font-size: 0;
+}
+.bars > div.mute b { background: var(--rule); }
+.bars em {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: var(--t-chrome);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.bars var {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+.stage--signal .bars b { background: var(--ink); }
+
+/* === ZİNCİR DİYAGRAMI =====================================================
+   Blok zinciri anlatımının standart görseli. Bloklar arası bağ, logonun
+   devre izlerini hatırlatan düz çizgi.                                    */
+
+.chain { display: flex; align-items: stretch; gap: 0; }
+.chain > div {
+  flex: 1;
+  border: 2px solid var(--ink);
+  padding: 24px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.chain > div.on { background: var(--signal); border-color: var(--signal); }
+.chain i {
+  flex: 0 0 48px;
+  align-self: center;
+  height: 2px;
+  background: var(--ink);
+}
+.chain h5 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  text-transform: uppercase;
+  font-weight: 400;
+  margin: 0;
+}
+.chain code {
+  font-family: var(--font-display);
+  font-size: var(--t-chrome);
+  letter-spacing: 0.06em;
+  color: var(--ink-dim);
+  word-break: break-all;
+}
+.stage--signal .chain > div.on { background: var(--ink); color: var(--signal); }
+.stage--signal .chain > div.on code { color: var(--signal); }
+
+/* === ZAMAN ÇİZELGESİ ====================================================== */
+
+.timeline { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11px;
+  height: 2px;
+  background: var(--rule);
+}
+.timeline > div { position: relative; padding-top: 44px; padding-right: var(--gutter); }
+.timeline > div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  background: var(--void);
+  border: 2px solid var(--ink);
+}
+.timeline > div.on::before { background: var(--signal); border-color: var(--signal); }
+.timeline b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  color: var(--signal);
+  margin-bottom: 8px;
+}
+.timeline span { font-size: var(--t-small); color: var(--ink-dim); }
+.stage--signal .timeline > div::before { background: var(--signal); }
+.stage--signal .timeline > div.on::before { background: var(--ink); border-color: var(--ink); }
+.stage--signal .timeline b { color: var(--ink); }
+
+/* === DITHER GÖRSEL ========================================================
+   Deck'e giren her fotoğraf `tools/dither.py` çıktısı olmalı: beyaz nokta
+   matrisi + şeffaf zemin. Böylece aynı dosya hem void hem signal üzerinde
+   çalışır ve fotoğraf "markanın içinden" çıkmış görünür.                  */
+
+.dither { display: block; max-width: 100%; height: auto; }
+
+/* Hazır dither dosyası yoksa çalışma anında üretmek için `ditherCanvas()`
+   fonksiyonu html-template.md içinde tanımlı. */
+
+/* === YERLEŞİM ============================================================
+   Arketiplerin gövde düzenleri. Bunlar sistemin parçasıdır: deck yazan kişi
+   `style="position:absolute;left:var(--margin)..."` yazmak zorunda kalmasın,
+   sınıf seçsin. Inline stil yazılmadığı sürece hiçbir deck tasarımdan
+   sapamaz.                                                                */
+
+/* Sol alta demirlenmiş blok — kapak arketipi. */
+.anchor-bl {
+  position: absolute;
+  left: var(--margin);
+  bottom: calc(var(--margin) + 96px);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+/* Dikey ortalanmış blok — bölüm ayracı ve kapanış arketipi. */
+.anchor-mid {
+  position: absolute;
+  left: var(--margin);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+/* Sol altta sunan bilgisi — sayfa numarasıyla aynı hatta oturur. */
+.byline {
+  position: absolute;
+  left: var(--margin);
+  bottom: calc(var(--margin) - 12px);
+  color: var(--ink-faint);
+}
+
+/* Bölüm ayracındaki dev numara. */
+.chapter-num {
+  font-family: var(--font-display);
+  font-size: 180px;
+  line-height: 0.8;
+  opacity: 0.42;
+}
+
+/* İki sütunlu gövde. --image: sağda görsel; --even: eşit iki sütun. */
+.split { display: grid; gap: 80px; align-items: center; }
+.split--image { grid-template-columns: 1fr 620px; }
+.split--even { grid-template-columns: 1fr 1fr; align-items: stretch; }
+
+/* Dikey yığın — başlık + metin blokları. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+/* === GİRİŞ ANİMASYONU =====================================================
+   Sistemin tek hareketi. Slayt görünür olunca içerik kademeli belirir.
+   Bir slaytta en fazla dört `.reveal` olur; fazlası kademeyi sürükler ve
+   sunucu konuşmaya başlamadan animasyon bitmemiş olur.                    */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.slide.visible .reveal { opacity: 1; transform: none; }
+.slide.visible .reveal:nth-child(1) { transition-delay: 0.05s; }
+.slide.visible .reveal:nth-child(2) { transition-delay: 0.12s; }
+.slide.visible .reveal:nth-child(3) { transition-delay: 0.19s; }
+.slide.visible .reveal:nth-child(4) { transition-delay: 0.26s; }
+
+/* Yazdırmada bütün slaytlar aynı anda görünür olur ama `.visible` sınıfı
+   yalnız aktif slayttadır. Bu kural olmadan ikinci sayfadan itibaren tüm
+   başlıklar ve metinler opacity:0 kalır — deck ekranda kusursuz görünürken
+   PDF boş çıkar. */
+@media print {
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* === ERİŞİLEBİLİRLİK ====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

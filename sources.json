@@ -1,0 +1,161 @@
+{
+  "club": {
+    "name": "YTÜ Blockchain",
+    "x_handle": "@BlockchainYtu",
+    "ig_handle": "@ytu_blockchain",
+    "website": "ytublockchain.com",
+    "publish_day": "Pazar",
+    "palette": {
+      "void": "#0A0A0C",
+      "signal": "#0E6CFF",
+      "deep": "#000560",
+      "ink": "#FFFFFF"
+    },
+    "fonts": {
+      "display": "EAS VHS TR",
+      "body": "Clash Grotesk"
+    },
+    "brand_guide": "https://ytu-blockchain.notion.site/brand",
+    "slides_repo": "https://github.com/YTU-BLOCKCHAIN/ytu-blockchain-slides-generator"
+  },
+  "telegram_public": [
+    {
+      "username": "apewirenewsTR",
+      "layer": "macro_market",
+      "lang": "tr",
+      "notes": "Hızlı makro, ABD borsaları ve büyük kurumsal kripto (MSTR, ETF) akışı"
+    },
+    {
+      "username": "MonitoringSituation",
+      "layer": "macro_market",
+      "lang": "en",
+      "notes": "Makro, teknoloji ve küresel piyasa haberleri"
+    },
+    {
+      "username": "eknews_0",
+      "layer": "macro_market",
+      "lang": "tr",
+      "notes": "Hızlı Türkçe haber akışı (otomatik çeviri bozulmalarına karşı filtreli)"
+    },
+    {
+      "username": "mlmonchain",
+      "layer": "blockchain_onchain",
+      "lang": "en",
+      "notes": "Zincir üstü büyük transferler, balina ve protokol hareketleri"
+    }
+  ],
+  "telegram_mtproto": [
+    {
+      "username": "WalterBloomberg",
+      "layer": "macro_market",
+      "lang": "en",
+      "notes": "Anlık Bloomberg/Reuters manşetleri (TeleHarvest MTProto üzerinden çekilir)"
+    }
+  ],
+  "x_watchlist": {
+    "core_macro_tr": [
+      {
+        "handle": "@yagizgoksugur",
+        "role": "Türkçe makro, ABD borsaları, AI capex/nakit akışı ve kilit açılım takvimi analizleri"
+      },
+      {
+        "handle": "@Gencelli_Eng",
+        "role": "Türkçe makro, enerji, fon bildirimleri ve CDS notları (Yağız yanıt grafiğinden doğrulandı)"
+      }
+    ],
+    "yagiz_verified_macro_us": [
+      {
+        "handle": "@Hedgeye",
+        "role": "Makro senaryo ve Fed reaksiyon fonksiyonu (doğrulanan alıntı)"
+      },
+      {
+        "handle": "@brewmarkets",
+        "role": "Opsiyon fiyatlaması ve hızlı piyasa özeti (doğrulanan alıntı)"
+      },
+      {
+        "handle": "@firstadopter",
+        "role": "Yarı iletken / AI capex kaynak akışı — bireysel kanal için de yüksek sinyal"
+      },
+      {
+        "handle": "@jukan05",
+        "role": "Hızlı çip / DRAM / donanım tedarik zinciri akışı — bireysel kanal için de yüksek sinyal"
+      },
+      {
+        "handle": "@AurelionRsch",
+        "role": "Kamusal başvuru ve kurumsal yatırım analizi notları (doğrulanan alıntı)"
+      }
+    ],
+    "blockchain_primary": [
+      {
+        "handle": "@WuBlockchain",
+        "role": "Küresel protokol, güvenlik ve Asya ekosistem haberleri"
+      },
+      {
+        "handle": "@TheBlock__",
+        "role": "Kurumsal kripto, DeFi ve regülasyon"
+      },
+      {
+        "handle": "@DefiLlama",
+        "role": "TVL, protokol geliri, stablecoin akışı ve zincir verileri"
+      },
+      {
+        "handle": "@glassnode",
+        "role": "Spot ETF net akışları ve zincir üstü döngü verileri"
+      },
+      {
+        "handle": "@lookonchain",
+        "role": "Etiketli cüzdan ve balina hareketleri"
+      },
+      {
+        "handle": "@Tokenomist_ai",
+        "role": "Haftalık Token Unlock ve arz takvimi"
+      },
+      {
+        "handle": "@EricBalchunas",
+        "role": "Spot BTC/ETH ETF akışları ve SEC başvuruları"
+      },
+      {
+        "handle": "@JSeyff",
+        "role": "Kripto ETF başvuruları ve düzenleyici takvim"
+      }
+    ],
+    "macro_wire": [
+      {
+        "handle": "@DeItaone",
+        "role": "Walter Bloomberg anlık manşet akışı"
+      },
+      {
+        "handle": "@KobeissiLetter",
+        "role": "Makro veri ve piyasa özetleri"
+      }
+    ]
+  },
+  "rss_feeds": [
+    {
+      "name": "The Block",
+      "url": "https://www.theblock.co/rss.xml",
+      "layer": "blockchain_onchain"
+    },
+    {
+      "name": "Wu Blockchain",
+      "url": "https://wublock.substack.com/feed",
+      "layer": "blockchain_onchain"
+    },
+    {
+      "name": "Decrypt",
+      "url": "https://decrypt.co/feed",
+      "layer": "blockchain_onchain"
+    },
+    {
+      "name": "Cointelegraph",
+      "url": "https://cointelegraph.com/rss",
+      "layer": "blockchain_onchain"
+    }
+  ],
+  "apis": {
+    "coingecko_markets": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,solana&order=market_cap_desc&sparkline=false&price_change_percentage=24h,7d",
+    "coingecko_global": "https://api.coingecko.com/api/v3/global",
+    "defillama_chains": "https://api.llama.fi/v2/chains",
+    "defillama_stablecoins": "https://stablecoins.llama.fi/stablecoins?includePrices=true"
+  }
+}

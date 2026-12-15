@@ -1,0 +1,13 @@
+Selamlar, hafta içi konuşulan içerik & araştırma tarafı için update geçeyim:
+
+1) Haftalık bülten (Pazar yayını — "Bu hafta neler oldu / Haftaya neler olacak"):
+- Kaynak toplama tarafını otomatikleştirdim (Telegram haber kanalları + The Block / Wu Blockchain / Cointelegraph + CoinGecko & DeFiLlama canlı verisi + X'ten seçeceğimiz hesaplar, örn. Yağız Göksügür vb.).
+- Çıktıyı tek seferde 3 formatta veriyor: WhatsApp duyuru metni, X thread ve kulüp renklerimizle kodla çizilen Instagram carousel kartları.
+- Deneme olarak bu haftanın gerçek verisiyle "Sayı #00" pilotunu çıkardım, aşağıya bırakıyorum. Bir bakın, format tamamsa bu Pazar (20 Aralık) Sayı #01 ile düzenli başlarız.
+
+2) 60 sn eğitici video serisi + tek post sözlük kartı:
+- Burak'ın attığı 3 örneğe baktım — AI video (Runway/Kling vs.) yerine 1. örnekteki gibi temiz çizgi diyagram + kulüp renklerimizle kod üzerinden animasyon üretmek çok daha temiz ve masrafsız (Türkçe yazı da bozulmuyor).
+- Aynı videonun ana diyagram karesinden haftalık "bilinmeyen terim" tek postu da ekstra emek harcamadan çıkar.
+- Bülten formatına okey dedikten sonra ilk 60 sn pilot videoyu da çıkarıp atacağım.
+
+İş bölümü için önerim: Altyapı/şablon ve otomasyon tarafı bende kalsın; haftalık haber onayı, 60 sn video konu/kısa metin seçimi ve X/IG paylaşımını aramızda bölüşelim ki vizelerde falan tekrar kopmasın. Ne diyorsunuz?

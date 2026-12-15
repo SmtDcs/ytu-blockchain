@@ -1,0 +1,750 @@
+<meta charset="utf-8">
+<title>YTÜ Blockchain Deck Sistemi</title>
+
+<style>
+{{BRAND_CSS}}
+
+/* =============================================================================
+   SAYFA KABUĞU
+   Bu dosya sistemin referans sayfası; deck'in kendisi değil. Sayfa stilleri
+   `pg-` önekiyle ayrıldı — deck sınıflarıyla özgüllük çakışması olmasın.
+   ========================================================================== */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pg-wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px 140px; }
+
+/* --- Sayfa başlığı ------------------------------------------------------- */
+.pg-head { padding: 96px 0 72px; border-bottom: 2px solid var(--ink); }
+.pg-head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 104px);
+  line-height: 0.88;
+  text-transform: uppercase;
+  font-weight: 400;
+  margin: 24px 0 28px;
+  text-wrap: balance;
+}
+.pg-head p { max-width: 62ch; color: var(--ink-dim); font-size: 19px; margin: 0; }
+.pg-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule-soft);
+}
+.pg-facts div b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.pg-facts div span {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* --- Bölümler ------------------------------------------------------------ */
+.pg-sec { padding-top: 96px; }
+.pg-sec > h2 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--signal);
+  margin: 0 0 20px;
+}
+.pg-sec > p.pg-intro {
+  max-width: 62ch;
+  color: var(--ink-dim);
+  margin: 0 0 44px;
+  font-size: 18px;
+}
+
+/* --- Slayt çerçevesi -----------------------------------------------------
+   1920×1080 sahne, konteyner genişliğine tek transform ile ölçekleniyor.
+   Deck'in çalışma anındaki davranışının birebir aynısı.                    */
+.pg-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--void);
+  border: 1px solid var(--rule);
+  --s: 1;
+}
+.pg-frame .stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  transform: scale(var(--s));
+}
+
+.pg-shot { margin-bottom: 72px; }
+.pg-cap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: baseline;
+  margin-top: 16px;
+}
+.pg-cap b {
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.pg-cap span { color: var(--ink-faint); font-size: 15px; }
+.pg-cap code {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--signal);
+  border: 1px solid var(--rule);
+  padding: 3px 8px;
+}
+
+/* --- Temeller ------------------------------------------------------------ */
+.pg-cols { display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+.pg-chip { border: 1px solid var(--rule); }
+.pg-chip i { display: block; height: 120px; }
+.pg-chip div { padding: 16px 18px; }
+.pg-chip b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.pg-chip code { font-family: var(--font-display); font-size: 14px; color: var(--ink-faint); }
+.pg-chip p { margin: 10px 0 0; font-size: 14px; color: var(--ink-dim); line-height: 1.5; }
+
+.pg-scale { display: grid; gap: 0; }
+.pg-scale div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.pg-scale code {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+.pg-scale span {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pg-note {
+  border-left: 3px solid var(--signal);
+  padding: 4px 0 4px 22px;
+  margin: 40px 0 0;
+  color: var(--ink-dim);
+  max-width: 66ch;
+  font-size: 16px;
+}
+.pg-note strong { color: var(--ink); font-weight: 500; }
+
+.pg-foot {
+  margin-top: 120px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule-soft);
+  color: var(--ink-faint);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Geniş içerik yatay taşmasın. */
+.pg-scroll { overflow-x: auto; }
+
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+</style>
+
+<div class="pg-wrap" lang="tr">
+
+  <header class="pg-head">
+    <span class="tag tag--signal">SÜRÜM 01 · EYLÜL 2026</span>
+    <h1>YTÜ BLOCKCHAIN<br>Deck Sistemi</h1>
+    <p>
+      Kulübün tüm sunumları tek bir görsel sistemden çıkar. Bu sayfa o sistemin
+      referansı: yüzeyler, tipografi, ızgara ve her deck'te aynı görünmesi
+      gereken bileşenler. Aşağıdaki slaytların hepsi gerçek 1920×1080 ölçeğinde
+      — üretilen deck birebir böyle görünür.
+    </p>
+    <div class="pg-facts">
+      <div><b>3</b><span>Yüzey</span></div>
+      <div><b>2</b><span>Font</span></div>
+      <div><b>24</b><span>Blok birimi (px)</span></div>
+      <div><b>18</b><span>Bileşen</span></div>
+      <div><b>69</b><span>Gömülü font (KB)</span></div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <section class="pg-sec">
+    <h2>Bölüm 01 — Slayt arketipleri</h2>
+    <p class="pg-intro">
+      Her deck bu beş arketipin tekrarından kurulur. Yeni bir slayt tipi icat
+      etmek yerine mevcut arketiplerden biri seçilir; sistemin tutarlılığı
+      buradan gelir.
+    </p>
+
+    <!-- Kapak -->
+    <div class="pg-shot">
+      <div class="pg-frame">
+        <div class="stage" lang="tr">
+          <img class="mark" src="{{MARK}}" alt="">
+          <div class="chrome meta">2026 · BAHAR DÖNEMİ</div>
+
+          <div style="position:absolute;left:var(--margin);bottom:calc(var(--margin) + 96px);display:flex;flex-direction:column;gap:32px;align-items:flex-start">
+            <span class="tag">EĞİTİM SERİSİ · 01</span>
+            <h1 class="d-hero">BLOCKCHAIN<br>101</h1>
+            <div class="rule-block"><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="lead" style="max-width:36ch;margin:0;color:var(--ink-dim)">
+              Hafta 01 — Kriptografik özet fonksiyonları, dijital imza ve
+              değiştirilemez kayıt defteri
+            </p>
+          </div>
+
+          <div class="chrome" style="position:absolute;left:var(--margin);bottom:calc(var(--margin) - 12px);color:var(--ink-faint)">
+            SUNAN · YTÜ BLOCKCHAIN EĞİTİM EKİBİ
+          </div>
+          <div class="chrome page"><b>01</b> <span>/ 24</span></div>
+        </div>
+      </div>
+      <div class="pg-cap">
+        <b>Kapak</b>
+        <span>Deck'in tek hero anı. Blok ayracı başlığı içerikten ayırır, mavi yalnız burada görünür.</span>
+        <code>.d-hero .rule-block .tag</code>
+      </div>
+    </div>
+
+    <!-- Bölüm ayracı -->
+    <div class="pg-shot">
+      <div class="pg-frame">
+        <div class="stage stage--signal" lang="tr">
+          <img class="mark" src="{{MARK}}" alt="">
+          <div class="chrome meta">BÖLÜM</div>
+
+          <div style="position:absolute;left:var(--margin);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:28px;align-items:flex-start">
+            <div class="chrome" style="font-size:180px;letter-spacing:0;line-height:0.8;opacity:.42">02</div>
+            <h2 class="d-chapter">Merkeziyetsiz<br>Mutabakat</h2>
+            <p class="lead" style="margin:0;max-width:40ch">
+              Bir ağın merkezî otorite olmadan tek bir gerçek üzerinde
+              nasıl anlaştığı
+            </p>
+          </div>
+
+          <div class="prog" data-total="24" data-now="9"></div>
+          <div class="chrome page"><b>09</b> <span>/ 24</span></div>
+        </div>
+      </div>
+      <div class="pg-cap">
+        <b>Bölüm ayracı</b>
+        <span>Tek tam kanama mavi yüzey. Deck içinde ritim kurar; izleyici konu değiştiğini renkten anlar.</span>
+        <code>.stage--signal .d-chapter</code>
+      </div>
+    </div>
+
+    <!-- İçerik + dither -->
+    <div class="pg-shot">
+      <div class="pg-frame">
+        <div class="stage" lang="tr">
+          <img class="mark" src="{{MARK}}" alt="">
+          <div class="chrome meta">BLOCKCHAIN 101 · HAFTA 01</div>
+
+          <div class="body-area" style="display:grid;grid-template-columns:1fr 620px;gap:80px;align-items:center">
+            <div style="display:flex;flex-direction:column;gap:32px;align-items:flex-start">
+              <span class="tag tag--quiet">KÖKEN</span>
+              <h3 class="d-headline">SATOSHI<br>NAKAMOTO</h3>
+              <p class="body" style="max-width:38ch;color:var(--ink-dim)">
+                2008'de dokuz sayfalık bir bildiri yayımladı, 2011'de ortadan
+                kayboldu. Kimliği hâlâ bilinmiyor — ve sistemin çalışması için
+                bilinmesi de gerekmiyor.
+              </p>
+              <p class="body" style="max-width:38ch;margin:0">
+                <span class="hl">Güven, kişiye değil koda yazılmıştı.</span>
+              </p>
+            </div>
+            <img class="dither" src="{{SATOSHI}}" alt="Nokta matrisine dönüştürülmüş Satoshi Nakamoto illüstrasyonu">
+          </div>
+
+          <div class="prog" data-total="24" data-now="4"></div>
+          <div class="chrome page"><b>04</b> <span>/ 24</span></div>
+        </div>
+      </div>
+      <div class="pg-cap">
+        <b>İçerik + görsel</b>
+        <span>Deck'e giren her fotoğraf 1-bit dither'dan geçer. Vurgu bandı slayt başına yalnız bir kez.</span>
+        <code>.dither .hl .body-area</code>
+      </div>
+    </div>
+
+    <!-- Tablo -->
+    <div class="pg-shot">
+      <div class="pg-frame">
+        <div class="stage" lang="tr">
+          <img class="mark" src="{{MARK}}" alt="">
+          <div class="chrome meta">KARŞILAŞTIRMA</div>
+
+          <div class="body-area">
+            <h3 class="d-headline">Zincir Karşılaştırması</h3>
+            <div class="pg-scroll">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Ağ</th>
+                    <th>Mutabakat</th>
+                    <th class="num">TPS</th>
+                    <th class="num">Finalite</th>
+                    <th class="num">Ort. Ücret</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Bitcoin</td><td>Proof of Work</td><td class="num">7</td><td class="num">60 dk</td><td class="num">1.40 $</td></tr>
+                  <tr><td>Ethereum</td><td>Proof of Stake</td><td class="num">15</td><td class="num">13 dk</td><td class="num">0.85 $</td></tr>
+                  <tr class="hi"><td>Solana</td><td>PoH + PoS</td><td class="num">3000</td><td class="num">12 sn</td><td class="num">0.01 $</td></tr>
+                  <tr><td>Stellar</td><td>SCP</td><td class="num">1000</td><td class="num">5 sn</td><td class="num">0.01 $</td></tr>
+                  <tr><td>Monad</td><td>MonadBFT</td><td class="num">10000</td><td class="num">1 sn</td><td class="num">0.01 $</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="prog" data-total="24" data-now="12"></div>
+          <div class="chrome page"><b>12</b> <span>/ 24</span></div>
+        </div>
+      </div>
+      <div class="pg-cap">
+        <b>Tablo</b>
+        <span>Dikey çizgi ve kutu yok. Rakamlar sağa dayalı ve tabular — sütunlar her zaman hizalı kalır.</span>
+        <code>.tbl .tbl .num tr.hi</code>
+      </div>
+    </div>
+
+    <!-- İstatistik -->
+    <div class="pg-shot">
+      <div class="pg-frame">
+        <div class="stage stage--signal" lang="tr">
+          <img class="mark" src="{{MARK}}" alt="">
+          <div class="chrome meta">2025 — 2026 SEZONU</div>
+
+          <div class="body-area" style="justify-content:center;gap:72px">
+            <h3 class="d-headline" style="max-width:18ch">Bir Yılda Neredeydik</h3>
+            <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+              <div class="stat"><b>320</b><span>Aktif üye</span></div>
+              <div class="stat"><b>12</b><span>Etkinlik</span></div>
+              <div class="stat"><b>04</b><span>Hackathon</span></div>
+              <div class="stat"><b>07</b><span>Sponsor</span></div>
+            </div>
+          </div>
+
+          <div class="prog" data-total="24" data-now="20"></div>
+          <div class="chrome page"><b>20</b> <span>/ 24</span></div>
+        </div>
+      </div>
+      <div class="pg-cap">
+        <b>İstatistik</b>
+        <span>Rakam display fontunda ve dev. Mavi yüzey sayıya ağırlık verir; aynı slayt siyahta sönük kalır.</span>
+        <code>.stat .stage--signal</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section class="pg-sec">
+    <h2>Bölüm 02 — Eğitim bileşenleri</h2>
+    <p class="pg-intro">
+      Solidity ve Web3 eğitimleri kulübün en sık ürettiği deck tipi. Kod, terim
+      ve uyarı bileşenleri bu yüzden çekirdek kadar önemli.
+    </p>
+
+    <div class="pg-shot">
+      <div class="pg-frame">
+        <div class="stage" lang="tr">
+          <img class="mark" src="{{MARK}}" alt="">
+          <div class="chrome meta">SOLIDITY · DERS 03</div>
+
+          <div class="body-area" style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-content:center">
+            <div style="display:flex;flex-direction:column;gap:32px">
+              <h3 class="d-subhead">Yeniden Giriş Açığı</h3>
+              <pre class="code"><span class="c">// güvensiz — bakiye güncellenmeden önce dış çağrı</span>
+<span class="k">function</span> withdraw() <span class="k">public</span> {
+  <span class="k">uint</span> amount = balances[msg.sender];
+<span class="hi">  (<span class="k">bool</span> ok, ) = msg.sender.call{value: amount}(<span class="s">""</span>);</span>
+  balances[msg.sender] = <span class="s">0</span>;
+}</pre>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:36px;justify-content:center">
+              <dl class="term">
+                <dt>Reentrancy</dt>
+                <dd>Bir sözleşmenin, ilk çağrı tamamlanmadan aynı fonksiyona
+                    yeniden girilmesi. 2016'daki DAO saldırısının kökeni.</dd>
+              </dl>
+              <div class="note note--danger">
+                <span class="tag tag--signal">DİKKAT</span>
+                <p style="margin:0">Durum değişkenini <em>her zaman</em> dış
+                çağrıdan önce güncelle. Checks–Effects–Interactions.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="prog" data-total="24" data-now="15"></div>
+          <div class="chrome page"><b>15</b> <span>/ 24</span></div>
+        </div>
+      </div>
+      <div class="pg-cap">
+        <b>Kod · Terim · Uyarı</b>
+        <span>Kod renklendirmesi üç tona indirgendi. Uyarı kutusunda kırmızı yok — vurgu marka mavisiyle yapılır.</span>
+        <code>.code .term .note</code>
+      </div>
+    </div>
+
+    <div class="pg-shot">
+      <div class="pg-frame">
+        <div class="stage" lang="tr">
+          <img class="mark" src="{{MARK}}" alt="">
+          <div class="chrome meta">KURULUM</div>
+
+          <div class="body-area" style="gap:80px;justify-content:center">
+            <div>
+              <h3 class="d-subhead" style="margin-bottom:44px">Geliştirme Ortamı</h3>
+              <ol class="steps">
+                <li><h4>Kur</h4><p>Foundry'yi tek komutla kur, sürümü sabitle.</p></li>
+                <li><h4>Başlat</h4><p>Proje iskeletini oluştur, bağımlılıkları ekle.</p></li>
+                <li><h4>Test Et</h4><p>Fuzz testleriyle sınır durumlarını yakala.</p></li>
+                <li><h4>Yayınla</h4><p>Testnet'e dağıt, doğrulamayı otomatikleştir.</p></li>
+              </ol>
+            </div>
+            <div class="compare">
+              <div>
+                <h4>Hardhat</h4>
+                <ul>
+                  <li>JavaScript ekosistemi</li>
+                  <li>Geniş eklenti desteği</li>
+                  <li>Daha yavaş test döngüsü</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Foundry</h4>
+                <ul>
+                  <li>Testler Solidity ile yazılır</li>
+                  <li>Yerleşik fuzzing</li>
+                  <li>Belirgin şekilde hızlı</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="prog" data-total="24" data-now="16"></div>
+          <div class="chrome page"><b>16</b> <span>/ 24</span></div>
+        </div>
+      </div>
+      <div class="pg-cap">
+        <b>Adım akışı · Karşılaştırma</b>
+        <span>Numaralandırma yalnız gerçekten sıralı içerikte. Sırasız liste için ızgara kullanılır.</span>
+        <code>.steps .compare</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section class="pg-sec">
+    <h2>Bölüm 03 — Etkinlik ve topluluk</h2>
+    <p class="pg-intro">
+      Hackathon duyuruları, konuşmacı tanıtımları ve sponsor sunumları. Bu
+      bileşenler kulübün dışa dönük yüzü — en çok paylaşılan slaytlar bunlar.
+    </p>
+
+    <div class="pg-shot">
+      <div class="pg-frame">
+        <div class="stage" lang="tr">
+          <img class="mark" src="{{MARK}}" alt="">
+          <div class="chrome meta">IBW 2026 · İSTANBUL</div>
+
+          <div class="body-area" style="display:grid;grid-template-columns:420px 1fr;gap:80px">
+            <div class="speaker">
+              <figure><img class="dither" src="{{SATOSHI}}" alt="Konuşmacı portresi"></figure>
+              <div>
+                <span class="tag tag--quiet">AÇILIŞ KONUŞMASI</span>
+                <h4 style="margin-top:16px">Ada Yılmaz</h4>
+                <p>Protokol Mühendisi · Stellar Development Foundation</p>
+              </div>
+            </div>
+            <div>
+              <h3 class="d-subhead" style="margin-bottom:36px">Gün 01 — Program</h3>
+              <ul class="agenda" style="margin:0;padding:0">
+                <li><time>09:30</time><strong>Kayıt ve açılış</strong><span>Fuaye</span></li>
+                <li><time>10:15</time><strong>Gizlilik odaklı DeFi</strong><span>Ada Yılmaz</span></li>
+                <li><time>11:00</time><strong>Soroban atölyesi</strong><span>Lab 02</span></li>
+                <li><time>13:30</time><strong>Takım kurulumu</strong><span>Ana salon</span></li>
+                <li><time>15:00</time><strong>Hackathon başlangıcı</strong><span>36 saat</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="prog" data-total="24" data-now="6"></div>
+          <div class="chrome page"><b>06</b> <span>/ 24</span></div>
+        </div>
+      </div>
+      <div class="pg-cap">
+        <b>Konuşmacı · Ajanda</b>
+        <span>Portreler de dither'dan geçer — böylece fotoğraf sistemin dışında durmaz.</span>
+        <code>.speaker .agenda</code>
+      </div>
+    </div>
+
+    <div class="pg-shot">
+      <div class="pg-frame">
+        <div class="stage" lang="tr">
+          <img class="mark" src="{{MARK}}" alt="">
+          <div class="chrome meta">DESTEKÇİLERİMİZ</div>
+
+          <div class="body-area" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-content:center">
+            <div>
+              <h3 class="d-subhead" style="margin-bottom:36px">Sezon Sponsorları</h3>
+              <div class="sponsors">
+                <div class="lead">ANA SPONSOR</div>
+                <div>Zincir A</div>
+                <div>Zincir B</div>
+                <div>Borsa C</div>
+                <div>Cüzdan D</div>
+              </div>
+            </div>
+            <div>
+              <h3 class="d-subhead" style="margin-bottom:36px">Yol Haritası</h3>
+              <div class="timeline">
+                <div class="on"><b>EYL</b><span>Tanışma ve eğitim serisi</span></div>
+                <div class="on"><b>KAS</b><span>İlk hackathon</span></div>
+                <div><b>ŞUB</b><span>Sponsor turu</span></div>
+                <div><b>MAY</b><span>Bitirme demo günü</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prog" data-total="24" data-now="21"></div>
+          <div class="chrome page"><b>21</b> <span>/ 24</span></div>
+        </div>
+      </div>
+      <div class="pg-cap">
+        <b>Sponsor ızgarası · Zaman çizelgesi</b>
+        <span>Sponsor kademesi boyutla belirtilir, "altın/gümüş" etiketiyle değil.</span>
+        <code>.sponsors .timeline</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section class="pg-sec">
+    <h2>Bölüm 04 — Veri ve teknik görsel</h2>
+    <p class="pg-intro">
+      Grafik barları 24px'lik blok birimine yuvarlanır. Böylece veri görseli de
+      logonun modülünü tekrarlar — grafik, deck'e sonradan yapıştırılmış
+      görünmez.
+    </p>
+
+    <div class="pg-shot">
+      <div class="pg-frame">
+        <div class="stage" lang="tr">
+          <img class="mark" src="{{MARK}}" alt="">
+          <div class="chrome meta">AĞ METRİKLERİ</div>
+
+          <div class="body-area" style="display:grid;grid-template-columns:1fr 1fr;gap:80px">
+            <div>
+              <h3 class="d-subhead" style="margin-bottom:36px">Günlük İşlem</h3>
+              <div class="bars">
+                <div class="mute"><var>1.1M</var><b style="height:96px"></b><em>BITCOIN</em></div>
+                <div class="mute"><var>1.4M</var><b style="height:120px"></b><em>ETHEREUM</em></div>
+                <div><var>3.2M</var><b style="height:264px"></b><em>SOLANA</em></div>
+                <div class="mute"><var>0.9M</var><b style="height:72px"></b><em>STELLAR</em></div>
+              </div>
+            </div>
+            <div>
+              <h3 class="d-subhead" style="margin-bottom:36px">Blok Zinciri</h3>
+              <div class="chain">
+                <div><h5>Blok 12</h5><code>0x8f3a…c41d</code></div>
+                <i></i>
+                <div><h5>Blok 13</h5><code>0xa07b…19e2</code></div>
+                <i></i>
+                <div class="on"><h5>Blok 14</h5><code>0xd5c9…7b30</code></div>
+              </div>
+              <div class="note note--info" style="margin-top:40px">
+                <span class="tag">NOT</span>
+                <p style="margin:0">Her blok bir öncekinin özetini taşır. Bir
+                bloğu değiştirmek sonraki tüm blokları geçersiz kılar.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="prog" data-total="24" data-now="11"></div>
+          <div class="chrome page"><b>11</b> <span>/ 24</span></div>
+        </div>
+      </div>
+      <div class="pg-cap">
+        <b>Bar grafik · Zincir diyagramı</b>
+        <span>Tek vurgulanan bar mavi, geri kalanı sönük. Aynı anda iki vurgu olmaz.</span>
+        <code>.bars .chain .note</code>
+      </div>
+    </div>
+
+    <div class="pg-shot">
+      <div class="pg-frame">
+        <div class="stage stage--signal" lang="tr">
+          <img class="mark" src="{{MARK}}" alt="">
+          <div class="chrome meta">YTÜ BLOCKCHAIN</div>
+
+          <div style="position:absolute;left:var(--margin);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:36px;align-items:flex-start">
+            <h2 class="d-title">Aramıza<br>Katıl</h2>
+            <p class="lead" style="margin:0;max-width:32ch">
+              Her hafta buluşuyoruz. Deneyim şart değil, merak yeterli.
+            </p>
+            <div style="display:flex;gap:16px">
+              <span class="tag tag--solid">YTUBLOCKCHAIN.COM</span>
+              <span class="tag">@YTUBLOCKCHAIN</span>
+            </div>
+          </div>
+
+          <img class="dither" src="{{EVOLUTION}}" alt=""
+               style="position:absolute;right:0;bottom:140px;width:820px;opacity:.92">
+
+          <div class="chrome page"><b>24</b> <span>/ 24</span></div>
+        </div>
+      </div>
+      <div class="pg-cap">
+        <b>Kapanış</b>
+        <span>Sayfa göstergesi kalır, ilerleme çubuğu kalkar — deck bitti sinyali.</span>
+        <code>.d-title .tag--solid .dither</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section class="pg-sec">
+    <h2>Bölüm 05 — Temeller</h2>
+    <p class="pg-intro">
+      Sistemin değişmeyen kısmı. Bir deck üretilirken bu değerlerin dışına
+      çıkılmaz; yeni renk, yeni font, yeni ölçek eklenmez.
+    </p>
+
+    <h3 style="font-family:var(--font-display);font-size:28px;text-transform:uppercase;font-weight:400;margin:0 0 24px">Yüzeyler</h3>
+    <div class="pg-cols">
+      <div class="pg-chip">
+        <i style="background:#0a0a0c;border-bottom:1px solid var(--rule)"></i>
+        <div>
+          <b>Void</b> <code>#0A0A0C</code>
+          <p>Ana yüzey. İçerik slaytlarının tamamı. Nötr siyah değil — hafif
+             mavi yanlı, böylece marka mavisiyle aynı ailede okunur.</p>
+        </div>
+      </div>
+      <div class="pg-chip">
+        <i style="background:#0e6cff"></i>
+        <div>
+          <b>Signal</b> <code>#0E6CFF</code>
+          <p>Marka mavisi. Bölüm ayracı, istatistik ve kapanışta tam kanama;
+             içerik slaytlarında yalnız tek bir vurgu olarak.</p>
+        </div>
+      </div>
+      <div class="pg-chip">
+        <i style="background:#000560"></i>
+        <div>
+          <b>Deep</b> <code>#000560</code>
+          <p>Marka laciverti. Logonun kendi zemini. Derinlik gereken ikincil
+             bloklarda; slayt yüzeyi olarak seyrek kullanılır.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);font-size:28px;text-transform:uppercase;font-weight:400;margin:64px 0 24px">Tip ölçeği</h3>
+    <div class="pg-scale">
+      <div><code>d-hero · 176</code><span style="font-size:56px">BLOCKCHAIN 101</span></div>
+      <div><code>d-title · 128</code><span style="font-size:44px">Aramıza Katıl</span></div>
+      <div><code>d-chapter · 104</code><span style="font-size:36px">Merkeziyetsiz Mutabakat</span></div>
+      <div><code>d-headline · 68</code><span style="font-size:28px">Zincir Karşılaştırması</span></div>
+      <div><code>d-subhead · 42</code><span style="font-size:22px">Yeniden Giriş Açığı</span></div>
+      <div><code>chrome · 18</code><span style="font-size:15px;letter-spacing:.14em">SUNAN · YTÜ BLOCKCHAIN</span></div>
+      <div><code>body · 26</code><span style="font-family:var(--font-body);text-transform:none;font-size:17px;color:var(--ink-dim)">Gövde metni Clash Grotesk ile dizilir; küçük harf yalnız burada kullanılır.</span></div>
+    </div>
+
+    <p class="pg-note">
+      <strong>Font notu.</strong> EAS VHS'in orijinal dosyasında Ğ, İ, Ş, ğ, ş
+      harfleri yoktu — marka kitindeki eski afişlerde "BAŞVURU" yerine
+      "BASVURU" yazmasının sebebi bu. Font <code>tools/patch-eas-vhs.py</code>
+      ile yamalandı: eksik beş glif fontun kendi yarım-piksel ızgarasına
+      oturacak şekilde üretildi ve rakamlar tabular hale getirildi. Artık sayfa
+      sayacı ve tablo sütunları hizadan kaymıyor.
+    </p>
+
+    <h3 style="font-family:var(--font-display);font-size:28px;text-transform:uppercase;font-weight:400;margin:64px 0 24px">Blok ızgarası</h3>
+    <p class="pg-note" style="border-left-color:var(--rule);margin-top:0">
+      Logonun harfleri 12.494 birimlik bir modül üzerine çizilmiş — tüm
+      koordinatları bu sayının katı. 1920×1080 sahnede karşılığı
+      <strong>24px</strong>. Kenar boşluğu 96px (4 blok), sütun aralığı 24px
+      (1 blok), alt birim 8px. Grafik barları, ilerleme segmentleri ve tablo
+      satır yükseklikleri hep bu modülün katı — bileşenler bu yüzden aynı
+      aileden görünüyor.
+    </p>
+  </section>
+
+  <footer class="pg-foot">
+    YTÜ BLOCKCHAIN · Deck sistemi sürüm 01 · ytu-brand/design.md
+  </footer>
+</div>
+
+<script>
+  // İlerleme çubuğunu data niteliklerinden kurar. Aynı yardımcı üretilen
+  // deck'lerde de bulunur; segment sayısı slayt sayısına eşittir.
+  // 1920×1080 sahneyi çerçeve genişliğine ölçekler. CSS'te `scale(calc(100cqw
+  // / 1920))` yazılamaz: uzunluğu sayıya bölmek yine uzunluk verir ve
+  // scale() geçersiz olur, sahne 1:1 render edilip kırpılır.
+  var frames = document.querySelectorAll('.pg-frame');
+  function fit() {
+    frames.forEach(function (frame) {
+      frame.style.setProperty('--s', frame.clientWidth / 1920);
+    });
+  }
+  fit();
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(fit);
+    frames.forEach(function (frame) { ro.observe(frame); });
+  }
+  window.addEventListener('resize', fit);
+
+  document.querySelectorAll('.prog').forEach(function (bar) {
+    var total = Number(bar.dataset.total) || 0;
+    var now = Number(bar.dataset.now) || 0;
+    var out = '';
+    for (var i = 1; i <= total; i++) {
+      out += '<i class="' + (i < now ? 'on' : i === now ? 'now' : '') + '"></i>';
+    }
+    bar.innerHTML = out;
+  });
+</script>

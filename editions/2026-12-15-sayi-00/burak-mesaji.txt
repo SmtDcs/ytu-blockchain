@@ -1,0 +1,16 @@
+Selam Burak, akşamki meet öncesi hızlı bir özet geçeyim hem de senin bakabileceğin birkaç net başlık bırakayım:
+
+Ben şu ana kadar ne yaptım:
+- Her Pazar çıkacak "Bu hafta neler oldu / Haftaya neler olacak?" bülteninin altyapısını kurdum.
+- Telegram haber kanallarından (WalterBloomberg, apewirenewsTR, MonitoringSituation, eknews_0 vb.), global blockchain RSS'lerinden (The Block, Wu Blockchain, Decrypt, Cointelegraph) ve CoinGecko / DeFiLlama canlı API'lerinden son 7 günü tek komutla çekip bozuk çevirileri/tekrarları eleyen script'i yazdım. X tarafına da Yağız Göksügür ve birkaç ana kripto/makro hesabı bağlıyoruz.
+- Tek bir veri dosyasından aynı anda 3 çıktı üretiyor: WhatsApp duyuru metni, 280 karakter kontrollü X thread ve kulübün resmi marka kılavuzuna (EAS VHS TR + Clash Grotesk, Void/Signal paleti, 1-bit dither) birebir kilitli 6 slaytlık Instagram karuseli.
+- Deneme olarak bu haftanın gerçek verisiyle "Sayı #00" pilotunu çıkardım, akşam meet'te göstereceğim.
+- Senin attığın 3 Shorts örneğine de baktım — üçü de aslında AI video değil, temiz vektör/kod animasyonu (özellikle 1. örnek çok iyi). AI video araçları Türkçe yazıda ve teknik diyagramda bozulduğu için 2. fazda kulübün kendi marka kitiyle kod üzerinden 60 sn animasyon kurmak çok daha temiz ve masrafsız olacak.
+
+Senden de şu 3-4 başlıkta araştırma desteğin çok işe yarar:
+1) Bülten kaynak listesi (Blockchain & Takvim): Makro/piyasa akışımız güçlü (Telegram + Yağız Göksügür ağı). Saf kripto tarafına şu an The Block, Wu Blockchain, Decrypt, Cointelegraph, DeFiLlama, Glassnode, Lookonchain ve Tokenomist'i bağladık. Bunların üstüne özellikle gözden kaçmaması gereken 5–8 sağlam DeFi/L2/on-chain X hesabı, Telegram kanalı veya protokol upgrade/unlock takvimi kaynağı çıkarabilir misin?
+2) 60 sn video konu & referans araştırması: Senin attığın 3 kanal tarz olarak çok iyi ama "Blockchain nedir?" gibi eski konular 100–200 izlenmede kalıyor. Globalde (X/Shorts/Reels) gerçekten tutan (50K+ izlenen) güncel blockchain/kripto kısa anlatım örnekleri bulup, bizim kulüp için ilk 8–10 keskin bölüm konusu çıkarabilir misin? (Örn. MEV botları, stablecoin vs SWIFT, likidasyon mekaniği, kuantum güvenlik, ETF akışı gibi.)
+3) Tek-post sözlük ("bilinmeyen terimler") havuzu: Gündemde sık geçen ama çoğu öğrencinin tam bilmediği 15–20 güncel Web3/piyasa terimi listesi — bunları bültenin ve videoların yanına tek kare kart olarak hızlıca basarız.
+4) Akşamki meet için: Pazar bülteninde son onay + WP/X/IG paylaşımını ekip içinde nasıl bölüşelim, aklındaki düzeni konuşalım.
+
+Akşam meet'te üzerinden geçeriz.
